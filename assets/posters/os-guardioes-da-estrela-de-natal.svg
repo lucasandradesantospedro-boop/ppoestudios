@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="675" height="1000" viewBox="0 0 675 1000">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102d3a"/><stop offset="1" stop-color="#a87b31"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="675" height="1000" fill="url(#bg)"/><circle cx="338" cy="420" r="280" fill="url(#glow)"/>
+<path d="M0 720 Q170 620 330 720 T675 700 V1000 H0Z" fill="#02070d" opacity=".38"/>
+<g fill="none" stroke="#ffffff" stroke-opacity=".35"><circle cx="338" cy="420" r="220"/><circle cx="338" cy="420" r="260"/><path d="M70 180L605 820M605 180L70 820"/></g>
+<text x="337" y="335" text-anchor="middle" font-family="Arial,sans-serif" font-size="82" fill="#fff5d9">★</text>
+<text x="337" y="730" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="900" letter-spacing="2" fill="#fff">OS GUARDIÕES</text>
+<text x="337" y="795" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" font-weight="800" letter-spacing="1" fill="#ffe4ae">DA ESTRELA DE NATAL</text>
+<text x="337" y="920" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="8" fill="#ffffff" opacity=".75">PPO ESTÚDIOS</text>
+</svg>
