@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050914">
+  <meta name="description" content="PPO Estúdios — catálogo oficial de filmes e séries.">
+  <title>PPO Estúdios</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=pp2-click-fix-4">
+</head>
+<body>
+  <div id="splash" class="splash" aria-label="Carregando PPO Estúdios">
+    <div class="splash-brand"><span>PPO</span><small>ESTÚDIOS</small></div>
+    <div class="loader"><i></i></div>
+    <audio id="splash-audio" preload="auto">
+      <source src="assets/audio/ppo-splash.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <div class="holiday-layer" aria-hidden="true">
+    <div class="garland"></div>
+    <div class="holiday-lights">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="snow-field"><b>✦</b><b>❄</b><b>✧</b><b>❄</b><b>✦</b><b>❅</b></div>
+  </div>
+
+  <main>
+    <section id="auth-screen" class="screen auth-screen is-hidden">
+      <div class="auth-panel">
+        <div class="brand-lockup"><strong>PPO</strong><span>ESTÚDIOS</span></div>
+        <p class="kicker">PPO ESTÚDIOS APRESENTA</p>
+        <h1 id="auth-title">Entre na PPO</h1>
+        <p class="subcopy" id="auth-copy">Acesse o catálogo da PPO Estúdios.</p>
+
+        <form id="login-form" class="form-stack">
+          <label class="field"><span>E-mail</span><input id="login-email" type="email" autocomplete="email" placeholder="voce@email.com" required></label>
+          <label class="field"><span>Senha</span><input id="login-password" type="password" autocomplete="current-password" placeholder="Sua senha" minlength="8" required></label>
+          <button class="button button-primary button-full" type="submit">ENTRAR</button>
+        </form>
+
+        <form id="signup-form" class="form-stack is-hidden">
+          <label class="field"><span>E-mail</span><input id="signup-email" type="email" autocomplete="email" placeholder="voce@email.com" required></label>
+          <label class="field"><span>Senha</span><input id="signup-password" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" minlength="8" required></label>
+          <label class="field"><span>Confirmar senha</span><input id="signup-confirm" type="password" autocomplete="new-password" placeholder="Repita sua senha" minlength="8" required></label>
+          <button class="button button-primary button-full" type="submit">CRIAR CONTA</button>
+        </form>
+
+        <button id="auth-switch" class="text-button" type="button">Ainda não tem conta? Criar conta</button>
+        <button id="forgot-password" class="text-button muted-link" type="button">Esqueci minha senha</button>
+        <p class="legal-note">Ao continuar, você concorda com os termos e a política de privacidade da PPO Estúdios.</p>
+      </div>
+    </section>
+
+    <section id="profiles-screen" class="screen profiles-screen is-hidden">
+      <div class="profiles-panel">
+        <div class="brand-lockup compact"><strong>PPO</strong><span>ESTÚDIOS</span></div>
+        <p class="kicker">SUA EXPERIÊNCIA, DO SEU JEITO</p>
+        <h1>Quem está assistindo?</h1>
+        <p class="subcopy">Escolha um perfil para continuar.</p>
+        <div id="profiles-list" class="profiles-list"></div>
+        <button id="add-profile" class="button button-outline" type="button">＋ ADICIONAR PERFIL</button>
+        <div class="profile-screen-footer"><button id="sign-out" class="text-button" type="button">Trocar perfil</button></div>
+      </div>
+    </section>
+
+    <section id="profile-editor-screen" class="screen editor-screen is-hidden">
+      <div class="editor-panel">
+        <div class="brand-lockup compact"><strong>PPO</strong><span>ESTÚDIOS</span></div>
+        <p class="kicker">PERSONALIZE SEU ESPAÇO</p>
+        <h1 id="profile-editor-title">Criar perfil</h1>
+        <form id="profile-form" class="form-stack">
+          <label class="field"><span>Nome do perfil</span><input id="profile-name" maxlength="30" placeholder="Como quer ser chamado?" required></label>
+          <label class="field"><span>Idioma</span>
+            <select id="profile-language" required>
+              <option value="pt-BR">Português</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+          </label>
+          <label class="field"><span>Data de nascimento</span><input id="profile-birthday" type="date" required></label>
+          <div class="field"><span>Foto de perfil</span><button class="button button-disabled button-full" type="button" disabled>FOTOS DE PERFIL — EM BREVE</button></div>
+          <div class="editor-actions">
+            <button id="profile-save-button" class="button button-primary" type="submit">CRIAR PERFIL</button>
+            <button id="cancel-profile" class="button button-outline" type="button">CANCELAR</button>
+          </div>
+          <button id="delete-profile" class="text-button danger is-hidden" type="button">Excluir este perfil</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="streaming-app">
+      <header class="site-header">
+        <nav class="nav-shell">
+          <a class="nav-brand" href="#home" aria-label="PPO Estúdios início"><strong>PPO</strong><small>ESTÚDIOS</small></a>
+          <div class="nav-links">
+            <a href="#home">Início</a><a href="#catalog">Catálogo</a><a href="#series">Séries</a><a href="#movies">Filmes</a><a href="#christmas-special">Natal</a>
+          </div>
+          <div class="nav-tools">
+            <button id="search-button" class="icon-button" type="button" aria-label="Pesquisar">⌕</button>
+            <button id="change-profile" class="nav-profile-action" type="button">PERFIS</button>
+            <button id="profile-settings" class="nav-profile-action" type="button" aria-label="Configurações do perfil">⚙ CONFIGURAÇÕES</button>
+            <div id="profile-button" class="profile-chip" role="status" aria-label="Perfil ativo"><span id="profile-initial">V</span><b id="profile-label">Perfil</b></div>
+          </div>
+        </nav>
+      </header>
+
+      <section id="home" class="hero">
+        <div class="hero-art-glow"></div><div class="hero-beam"></div>
+        <div class="hero-content">
+          <p class="hero-eyebrow">PPO ESTÚDIOS APRESENTA</p>
+          <h1>PRODUÇÕES<br><em>PPO ESTÚDIOS.</em></h1>
+          <p class="hero-description">Confira os filmes e séries disponíveis no catálogo oficial da PPO Estúdios.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#catalog">VER CATÁLOGO</a>
+            <button id="open-ppo-game-2" class="button ppo-game2-launch" type="button">⚡ JOGO DA PPO 2</button>
+          </div>
+        </div>
+        <div class="hero-signature">FILMES <span>•</span> SÉRIES <span>•</span> PPO ESTÚDIOS</div>
+      </section>
+
+      <section class="exclusive-scenes-section" aria-labelledby="exclusive-scenes-title">
+        <div class="exclusive-scenes-content">
+          <p class="kicker">CONTEÚDO ESPECIAL PPO</p>
+          <h2 id="exclusive-scenes-title">Por trás das produções</h2>
+          <p>Cenas especiais do universo Pedro Prime.</p>
+          <button id="open-exclusive-scenes" class="button exclusive-scenes-button" type="button">
+            <span aria-hidden="true">▶</span> CENAS EXCLUSIVAS PEDRO PRIME
+          </button>
+        </div>
+      </section>
+
+
+
+      <section class="christmas-section" id="christmas-special" aria-labelledby="christmas-title">
+        <div class="christmas-garland" aria-hidden="true">
+          <span>●</span><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span>
+        </div>
+        <div class="christmas-decor christmas-star christmas-star-one" aria-hidden="true">✦</div>
+        <div class="christmas-decor christmas-star christmas-star-two" aria-hidden="true">✧</div>
+        <div class="christmas-decor christmas-ornament ornament-one" aria-hidden="true"></div>
+        <div class="christmas-decor christmas-ornament ornament-two" aria-hidden="true"></div>
+        <div class="christmas-content">
+          <p class="christmas-kicker">✦ ESPECIAL DE FIM DE ANO ✦</p>
+          <h2 id="christmas-title">NATAL NA PPO</h2>
+          <p class="christmas-subtitle">Uma seleção especial para entrar no clima da magia natalina.</p>
+          <div class="christmas-tree" aria-hidden="true">
+            <span class="tree-star">★</span><span class="tree-layer tree-layer-one"></span>
+            <span class="tree-layer tree-layer-two"></span><span class="tree-layer tree-layer-three"></span>
+            <span class="tree-trunk"></span><i class="tree-bauble bauble-a"></i><i class="tree-bauble bauble-b"></i><i class="tree-bauble bauble-c"></i>
+          </div>
+          <div class="christmas-heading">
+            <span>🎁</span><div><h3>FILMES DE NATAL</h3><p>Histórias para celebrar a temporada.</p></div><span>🎄</span>
+          </div>
+          <div id="christmas-titles" class="poster-grid christmas-poster-grid"></div>
+          <p class="christmas-footer">QUE A MAGIA DO NATAL ILUMINE CADA HISTÓRIA <span>✦</span></p>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalog">
+        <div id="search-panel" class="search-panel is-hidden"><span>⌕</span><input id="catalog-search" type="search" placeholder="Buscar filmes e séries..." aria-label="Buscar filmes e séries"><button id="clear-search" type="button" aria-label="Limpar busca">×</button></div>
+        <div class="section-heading"><div><p class="kicker">CATÁLOGO PPO ESTÚDIOS</p><h2>Filmes e séries</h2><p class="section-subtitle">Produções disponíveis no catálogo.</p></div><span class="catalog-count" id="catalog-count">PRODUÇÕES PPO</span></div>
+        <div id="all-titles" class="poster-grid"></div>
+        <section id="series" class="catalog-row"><div class="section-heading compact-heading"><div><p class="kicker">EM EPISÓDIOS</p><h2>Séries</h2></div></div><div id="series-titles" class="poster-grid"></div></section>
+        <section id="movies" class="catalog-row"><div class="section-heading compact-heading"><div><p class="kicker">NA TELA</p><h2>Filmes</h2></div></div><div id="movie-titles" class="poster-grid"></div></section>
+      </section>
+
+      <footer class="site-footer"><span>© <span id="year"></span> PPO ESTÚDIOS. TODOS OS DIREITOS RESERVADOS.</span></footer>
+    </section>
+  
+    <section id="ppo-game-screen" class="ppo-game-screen is-hidden" aria-label="Jogo da PPO">
+      <header class="game-topbar">
+        <div class="game-brand"><strong>JOGO DA PPO</strong><small>UM UNIVERSO DE AVENTURAS</small></div>
+        <div class="game-top-actions">
+          <span id="game-save-status">PROGRESSO SALVO</span>
+          <button id="game-open-map" type="button" class="game-ui-button">✦ MAPA ESTELAR</button>
+          <button id="game-open-characters" type="button" class="game-ui-button">PERSONAGENS [T]</button>
+          <button id="game-open-achievements" type="button" class="game-ui-button">CONQUISTAS [P]</button>
+          <button id="game-back" type="button" class="game-ui-button">✕ SAIR</button>
+        </div>
+      </header>
+      <div class="game-shell">
+        <aside class="game-sidebar">
+          <div class="game-profile">
+            <span class="game-avatar" id="game-avatar">🛡️</span>
+            <div><strong id="game-player-name">Cavaleiro Sombrio</strong><small>AVENTUREIRO PPO</small></div>
+          </div>
+          <label class="game-character-picker">PERSONAGEM
+            <select id="game-character-select" aria-label="Escolher personagem"></select>
+          </label>
+          <div class="game-bars">
+            <div class="game-bar-label"><span>VIDA</span><b id="game-health-label">100 / 100</b></div>
+            <div class="game-bar"><i id="game-health-bar"></i></div>
+            <div class="game-bar-label"><span>ENERGIA</span><b id="game-energy-label">100 / 100</b></div>
+            <div class="game-bar energy"><i id="game-energy-bar"></i></div>
+          </div>
+          <div class="game-stats">
+            <div><small>NÍVEL</small><b id="game-level">1</b></div>
+            <div><small>XP</small><b id="game-xp">0</b></div>
+            <div><small>MOEDAS</small><b id="game-coins">0</b></div>
+          </div>
+          <div class="game-inventory">
+            <h3>RECURSOS</h3>
+            <p>🪵 Madeira <b id="res-wood">0</b></p>
+            <p>🪨 Pedra <b id="res-stone">0</b></p>
+            <p>🌿 Ervas <b id="res-herb">0</b></p>
+            <p>💎 Cristais <b id="res-crystal">0</b></p>
+          </div>
+          <div class="game-quest">
+            <h3>MISSÃO ATUAL</h3>
+            <strong id="game-quest-title">O primeiro chamado</strong>
+            <p id="game-quest-text">Explore o vale e derrote 3 criaturas sombrias.</p>
+          </div>
+          <div class="game-help"><b>CONTROLES</b><span>WASD / SETAS — MOVER</span><span>ESPAÇO — ATACAR</span><span>E — COLETAR / INTERAGIR</span><span>M — MAPA · T — PERSONAGENS · P — CONQUISTAS</span></div>
+          <button id="game-reset" class="game-reset" type="button">RECOMEÇAR A AVENTURA</button>
+        </aside>
+        <main class="game-main">
+          <div class="game-hud"><span id="game-location">VALE DAS ORIGENS</span><span id="game-objective">Encontre seu caminho.</span></div>
+          <div class="game-canvas-wrap">
+            <canvas id="ppo-game-canvas" width="960" height="600" aria-label="Mundo do jogo da PPO"></canvas>
+            <div id="game-toast" class="game-toast">Bem-vindo ao Vale das Origens!</div>
+            <div class="game-mobile-controls" aria-label="Controles de toque">
+              <div class="mobile-dpad">
+                <button data-move="up">▲</button>
+                <div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div>
+              </div>
+              <div class="mobile-actions"><button id="mobile-attack">⚔</button><button id="mobile-interact">E</button></div>
+            </div>
+          </div>
+          <div class="game-bottomline"><span>🌲 Explore florestas, ruínas e cavernas.</span><span>⚔ Derrote monstros e reúna recursos.</span><span>✦ Sua jornada está só começando.</span></div>
+        </main>
+      </div>
+      <div id="game-star-map" class="game-overlay is-hidden" role="dialog" aria-modal="true" aria-label="Mapa estelar">
+        <div class="game-modal-card game-star-card"><button class="game-modal-close" data-panel-close aria-label="Fechar">✕</button><p class="game-eyebrow">NAVEGAÇÃO INTERPLANETÁRIA</p><h2>MAPA ESTELAR</h2><p class="game-modal-intro">Selecione um setor para iniciar a viagem. Erebus exige nível 200.</p>
+          <div class="destination-grid">
+            <button data-destination="Flight Bury"><b>FLIGHT BURY</b><small>Capital tecnológica · Terra</small></button>
+            <button data-destination="Crownbay City"><b>CROWN BAY CITY</b><small>Metrópole noturna · Terra</small></button>
+            <button data-destination="New City"><b>NEW CITY</b><small>Centro metropolitano · Terra</small></button>
+            <button data-destination="Pelagia"><b>PELAGIA</b><small>Cidade portuária · Terra</small></button>
+            <button data-destination="Reino de Abissaria"><b>ABISSARIA</b><small>Reino subaquático</small></button>
+            <button data-destination="Planeta de Kronax"><b>KRONAX</b><small>Planeta dos dragões</small></button>
+            <button data-destination="Planeta de Erebus"><b>EREBUS</b><small>Castelo Negro · Nível 200</small></button>
+          </div>
+        </div>
+      </div>
+      <div id="game-character-gallery" class="game-overlay is-hidden" role="dialog" aria-modal="true" aria-label="Galeria de personagens">
+        <div class="game-modal-card"><button class="game-modal-close" data-panel-close aria-label="Fechar">✕</button><p class="game-eyebrow">ELENCO PPO</p><h2>PERSONAGENS</h2><p class="game-modal-intro">Escolha um dos personagens disponíveis. Os demais espaços estão reservados para desbloqueios futuros.</p><div id="game-character-grid" class="game-character-grid"></div></div>
+      </div>
+      <div id="game-achievements" class="game-overlay is-hidden" role="dialog" aria-modal="true" aria-label="Conquistas">
+        <div class="game-modal-card"><button class="game-modal-close" data-panel-close aria-label="Fechar">✕</button><p class="game-eyebrow">REGISTRO DE PROGRESSO</p><h2>CONQUISTAS</h2><div id="game-achievement-list" class="game-achievement-list"></div></div>
+      </div>
+    </section>
+
+    <section id="ppo-game2-screen" class="ppo-game2-screen is-hidden" aria-label="Pedro Prime - jogo 2D">
+      <header class="pp2-topbar">
+        <div><strong>PEDRO PRIME</strong><small>FORÇA PRIME · AVENTURA 2D</small></div>
+        <div class="pp2-top-actions"><span id="pp2-status">NEW CITY · MISSÃO 01</span><button id="pp2-open-music" type="button">♫ ADICIONAR MÚSICA</button><button id="pp2-back" type="button">← VOLTAR À PPO</button></div>
+      </header>
+      <section id="pp2-campaign" class="pp2-campaign">
+        <div class="pp2-campaign-hero"><p class="pp2-kicker">PPO ESTÚDIOS APRESENTA</p><h1>PEDRO PRIME</h1><h2>A GUERRA DOS MUNDOS</h2><p>Uma campanha de ação e plataforma 2D. Reúna a Força Prime, atravesse os mundos e enfrente Erebus.</p>
+          <div class="pp2-campaign-actions"><button id="pp2-continue" type="button">CONTINUAR CAMPANHA</button><button id="pp2-newgame" type="button">NOVA CAMPANHA</button><button id="pp2-open-music-campaign" type="button" class="pp2-music-launch">♫ ADICIONAR MÚSICA</button></div>
+        </div>
+        <div class="pp2-act-grid" id="pp2-act-grid"></div>
+        <div class="pp2-campaign-foot"><span>TECLADO: A/D ou ←/→ · ESPAÇO · J · K · Q · 1/2/3</span><span>ESC: VOLTAR À PPO</span></div>
+      </section>
+      <main class="pp2-layout is-hidden">
+        <aside class="pp2-panel">
+          <p class="pp2-kicker">FORÇA PRIME</p><h2 id="pp2-name">PEDRO PRIME</h2>
+          <p id="pp2-role">Mobilidade · eletricidade</p>
+          <div class="pp2-life"><span>VIDA</span><b id="pp2-life-label">100 / 100</b><i><em id="pp2-life-bar"></em></i></div>
+          <div class="pp2-team" id="pp2-team">
+            <button data-hero="0" class="active"><b>1</b><span>PEDRO</span></button>
+            <button data-hero="1"><b>2</b><span>TORTUGON</span></button>
+            <button data-hero="2"><b>3</b><span>JOÃOZINHO</span></button>
+          </div>
+          <div class="pp2-objective"><small>OBJETIVO</small><strong id="pp2-objective">Atravesse a avenida e derrote os drones.</strong><p id="pp2-progress">Inimigos: 0 / 3</p></div>
+          <div class="pp2-controls"><b>CONTROLES</b><span>A / D ou ← → · MOVER</span><span>ESPAÇO · PULAR</span><span>J · ATACAR</span><span>1 / 2 / 3 · TROCAR HERÓI</span><span>Q · ASSISTÊNCIA</span><span>K · GOLPE ESPECIAL</span><span>U · DEFENDER</span><span>SHIFT · AVANÇO</span></div>
+          <div class="pp2-side-actions"><button id="pp2-hub" type="button">MARÉ BAIXA</button><button id="pp2-restart" type="button">REINICIAR FASE</button><button id="pp2-campaign-back" type="button">CAPÍTULOS</button></div>
+        </aside>
+        <section class="pp2-stage">
+          <div class="pp2-stage-head"><span>ATO 1 — RUAS DE NEW CITY</span><span>⚡ SINERGIA PRIME</span></div>
+          <div class="pp2-canvas-wrap"><canvas id="pp2-canvas" width="960" height="540" aria-label="Fase 2D de Pedro Prime"></canvas>
+            <div class="pp2-mobile"><button data-pp2-move="left">◀</button><button data-pp2-move="right">▶</button><button data-pp2-action="jump">PULAR</button><button data-pp2-action="attack">ATACAR</button></div>
+            <div id="pp2-message" class="pp2-message">A Força Prime chegou a New City. A avenida está sob ataque!</div>
+          </div>
+          <div class="pp2-footer"><span id="pp2-stage-label">CAMPANHA PRINCIPAL</span><span>Troque de herói para combinar habilidades.</span></div>
+        </section>
+      </main>
+      <section id="pp2-music-panel" class="pp2-music-panel is-hidden" aria-label="Biblioteca de músicas"><div class="pp2-music-card"><button id="pp2-music-close" type="button" class="pp2-music-close">FECHAR ×</button><p class="pp2-kicker">TRILHA PESSOAL</p><h2>ADICIONAR MÚSICA</h2><p>Escolha uma faixa para reproduzir direto pelo player incorporado. A música pausa ao abrir pôsteres e cartazes e continua quando você voltar ao jogo.</p><div id="pp2-track-list" class="pp2-track-list"></div><div class="pp2-youtube-wrap"><iframe id="pp2-youtube-player" title="Player de música" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><small class="pp2-music-note">As faixas são reproduzidas pelos canais/plataformas de origem; o site não armazena nem distribui os arquivos de áudio.</small></div></section>
+      <div id="pp2-result" class="pp2-result is-hidden"><div><p class="pp2-kicker">MISSÃO CONCLUÍDA</p><h2 id="pp2-result-title">SETOR PROTEGIDO</h2><p id="pp2-result-copy"></p><button id="pp2-next" type="button">PRÓXIMA MISSÃO</button><button id="pp2-result-menu" type="button">VOLTAR AOS CAPÍTULOS</button></div></div>
+      <div id="pp2-hub-panel" class="pp2-result is-hidden"><div><p class="pp2-kicker">BASE DA FORÇA PRIME</p><h2>MARÉ BAIXA</h2><div class="pp2-hub-scene"><span>MARÉ BAIXA</span><b>BASE DA FORÇA PRIME</b><small>Oficina · cais · fim de tarde</small></div><p>Entre missões, a equipe se reúne na base. A bancada do Sparky, o mural do Clarim da Baía e o cais mudam conforme a guerra avança.</p><div class="pp2-hub-grid"><article><b>BANCADA DO SPARKY</b><span>Escolha um módulo para esta campanha. Os ajustes alteram o combate.</span><div class="pp2-module-actions"><button data-module="coil">BOBINA DE POSTE</button><button data-module="keel">QUILHA DE ABISSÁRIA</button><button data-module="patch">REMENDO REFORÇADO</button><button data-module="filter">FILTRO DA HELIX</button></div><small id="pp2-module-status">Nenhum módulo equipado.</small></article><article><b>MURAL DO CLARIM DA BAÍA</b><span>Registros de evacuação e fotos de campo da Clara.</span><strong id="pp2-record-status">0 de 15 registros de missão</strong></article><article><b>SALA DE TREINO</b><span>Treine troca de herói, assistência e sinergias.</span><button id="pp2-training">INICIAR TREINO DE SINERGIA</button></article><article><b>CAIS DE ABISSÁRIA</b><span>As relíquias e o memorial permanecem no lugar. Nenhuma viagem desfaz as perdas.</span><strong>MEMORIAL PERMANENTE</strong></article></div><button id="pp2-hub-return" type="button">VOLTAR À MISSÃO</button></div></div>
+    </section>
+
+    <section id="series-screen" class="series-screen is-hidden" aria-live="polite">
+      <header class="series-topbar">
+        <a class="series-brand" href="#" id="series-brand-home"><strong>PPO</strong><small>ESTÚDIOS</small></a>
+        <div class="series-top-actions"><span id="series-profile-name">PERFIL PPO</span><button type="button" id="series-back" class="series-back">← VOLTAR AO CATÁLOGO</button></div>
+      </header>
+      <main id="series-page-content" class="series-page-content"></main>
+      <footer class="series-footer">© <span id="series-year"></span> PPO ESTÚDIOS. TODOS OS DIREITOS RESERVADOS.</footer>
+    </section>
+
+  </main>
+
+  <dialog id="exclusive-scenes-dialog" class="exclusive-scenes-dialog" aria-labelledby="exclusive-scenes-dialog-title">
+    <div class="exclusive-scenes-dialog-head">
+      <div>
+        <p class="kicker">PEDRO PRIME</p>
+        <h2 id="exclusive-scenes-dialog-title">CENAS EXCLUSIVAS</h2>
+      </div>
+      <button id="close-exclusive-scenes" class="dialog-close" type="button" aria-label="Fechar">×</button>
+    </div>
+    <video id="exclusive-scenes-video" class="exclusive-scenes-video" controls playsinline preload="metadata">
+      <source src="assets/videos/3159.mp4" type="video/mp4">
+      Seu navegador não consegue reproduzir este vídeo.
+    </video>
+    <p class="exclusive-scenes-caption">Conteúdo exclusivo do universo Pedro Prime.</p>
+  </dialog>
+
+  <dialog id="title-dialog" class="title-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Fechar">×</button></form>
+    <p class="kicker">PPO ESTÚDIOS ORIGINAL</p><h2 id="dialog-title"></h2><p id="dialog-description"></p><span id="dialog-type" class="dialog-type"></span>
+    <p class="dialog-coming">DETALHES E REPRODUÇÃO EM BREVE</p>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js?v=pp2-click-fix-4" defer></script>
+</body>
+</html>
